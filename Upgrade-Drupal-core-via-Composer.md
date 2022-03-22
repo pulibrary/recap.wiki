@@ -7,24 +7,24 @@
 1. Pull the production database (This assumes you have followed the configuration steps in the README.md
    ```
    lando drush @recap.prod sql-dump --structure-tables-list='watchdog,sessions,cas_data_login,history,captcha_sessions,cache,cache_*' --result-file=/tmp/dump.sql
-   scp pulsys@recap-prod1:/tmp/dump.sql .
+   scp pulsys@recap-www-prod1:/tmp/dump.sql .
    lando db-import dump.sql
    lando drush cache:rebuild
    ```
 
 1. Commit any changes utilizing the instructions from the [README](https://github.com/pulibrary/recap#configuration-syncing)
 
-Prefix with `lando ` if running locally:
 
 ```
-composer outdated "drupal/*"
-composer update drupal/core-recommended --with-all-dependencies
+lando composer outdated "drupal/*"
+lando composer update drupal/core-recommended --with-all-dependencies
 git checkout README.md
 ```
+
 As needed:
 ```
-drush updatedb
-drush cache:rebuild
+lando drush updatedb
+lando drush cache:rebuild
 git checkout README.md
 ```
 
