@@ -6,9 +6,9 @@
 
 1. Pull the production database (This assumes you have followed the configuration steps in the README.md
    ```
-   lando drush @recap.prod sql-dump --structure-tables-list='watchdog,sessions,cas_data_login,history,captcha_sessions,cache,cache_*' --result-file=/tmp/dump.sql
+   bundle exec cap production database_dump
    scp pulsys@recap-www-prod1:/tmp/dump.sql .
-   lando db-import dump.sql
+   lando db-import backup-YYYY-MM-DD-production.sql.gz
    lando drush cache:rebuild
    ```
 
