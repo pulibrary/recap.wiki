@@ -17,7 +17,8 @@
 
 ```
 lando composer outdated "drupal/*"
-lando composer update drupal/core-recommended --with-all-dependencies
+lando composer update drupal/core-recommended --with-all-dependencies # if drupal versions are not pinned 
+lando composer require drupal/core-recommended:9.5.9 drupal/core-composer-scaffold:9.5.9 drupal/core-project-message:9.5.9 --update-with-all-dependencies # if drupal versions are pinned to a previous version, edit the desired version
 git checkout README.md
 ```
 
